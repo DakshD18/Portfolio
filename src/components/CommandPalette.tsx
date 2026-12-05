@@ -22,7 +22,13 @@ interface CommandAction {
 }
 
 export function CommandPalette() {
-  const { commandOpen, setCommandOpen } = useAppContext();
+  const {
+    commandOpen,
+    setCommandOpen,
+    setActiveProject,
+    setResumeOpen,
+    showToast,
+  } = useAppContext();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -83,14 +89,12 @@ export function CommandPalette() {
       ...portfolioData.projects.map((project) => ({
         id: `project-${project.id}`,
         group: "Projects",
-        label: project.title,
-        hint: project.year,
+        label: `Open ${project.title}`,
+        hint: `${project.year} · Modal`,
         icon: "hash" as const,
         onSelect: () => {
-          document
-            .getElementById(`project-${project.id}`)
-            ?.scrollIntoView({ behavior: "smooth", block: "center" });
           setCommandOpen(false);
+          setActiveProject(project);
         },
       })),
       {
@@ -103,10 +107,11 @@ export function CommandPalette() {
           try {
             await navigator.clipboard.writeText(portfolioData.profile.email);
             setCopied(true);
+            showToast(`Copied ${portfolioData.profile.email}`);
             window.setTimeout(() => {
               setCopied(false);
               setCommandOpen(false);
-            }, 700);
+            }, 500);
           } catch {
             setCommandOpen(false);
           }
@@ -175,21 +180,17 @@ export function CommandPalette() {
       {
         id: "action-resume",
         group: "Links",
-        label: "Open Resume PDF",
-        hint: "/resume.pdf",
+        label: "Preview Resume PDF",
+        hint: "Modal",
         icon: "external",
         onSelect: () => {
-          window.open(
-            portfolioData.profile.resumeUrl,
-            "_blank",
-            "noopener,noreferrer"
-          );
           setCommandOpen(false);
+          setResumeOpen(true);
         },
       },
     ];
     return items;
-  }, [copied, setCommandOpen]);
+  }, [copied, setActiveProject, setCommandOpen, setResumeOpen, showToast]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

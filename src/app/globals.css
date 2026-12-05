@@ -13,32 +13,32 @@
 }
 
 :root {
-  --bg-canvas: #111111;
-  --bg-surface: #161616;
-  --bg-subtle: #1c1c1c;
-  --bg-nav: rgba(17, 17, 17, 0.86);
-  --text-primary: #ededed;
-  --text-muted: #989898;
-  --text-faint: #6c6c6c;
-  --border-subtle: #242424;
-  --border-strong: #363636;
+  --bg-canvas: #0e0e0f;
+  --bg-surface: #141416;
+  --bg-subtle: #1a1a1d;
+  --bg-nav: rgba(14, 14, 15, 0.84);
+  --text-primary: #ededef;
+  --text-muted: #9898a0;
+  --text-faint: #676770;
+  --border-subtle: #232327;
+  --border-strong: #34343b;
 
   /* Primary: Crisp Cyan-Teal */
   --accent: #2dd4bf;
   --accent-hover: #5eead4;
   --accent-fg: #071e1b;
-  --accent-soft: rgba(45, 212, 191, 0.11);
+  --accent-soft: rgba(45, 212, 191, 0.1);
 
   /* Contrast Tint: Warm Amber-Orange */
   --accent-warm: #fb923c;
-  --accent-warm-soft: rgba(251, 146, 60, 0.11);
-  --accent-warm-border: rgba(251, 146, 60, 0.26);
+  --accent-warm-soft: rgba(251, 146, 60, 0.1);
+  --accent-warm-border: rgba(251, 146, 60, 0.25);
 
-  --spotlight: rgba(45, 212, 191, 0.08);
-  --spotlight-warm: rgba(251, 146, 60, 0.06);
-  --grid-dot: rgba(237, 237, 237, 0.075);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3),
-    0 12px 28px -12px rgba(0, 0, 0, 0.5);
+  --spotlight: rgba(45, 212, 191, 0.085);
+  --spotlight-warm: rgba(251, 146, 60, 0.065);
+  --grid-dot: rgba(237, 237, 239, 0.075);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 14px 32px -14px rgba(0, 0, 0, 0.65);
 }
 
 @layer base {
@@ -83,4 +83,26 @@
     #000 18%,
     transparent 100%
   );
+}
+
+.card-bevel {
+  position: relative;
+}
+
+.card-bevel::before {
+  content: "";
+  position: absolute;
+  inset: 0 14% auto 14%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.14),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }

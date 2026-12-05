@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Maximize2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
 import { portfolioData, type ProjectItem } from "@/data/portfolio";
 import { MediaFrame } from "./MediaFrame";
+import { useAppContext } from "./Providers";
 
 type FilterKey = "All" | "AI & Tools" | "Product & Web";
 
@@ -17,10 +18,13 @@ function isExternalUrl(url: string | null): url is string {
 function ProjectCard({
   project,
   index,
+  featured,
 }: {
   project: ProjectItem;
   index: number;
+  featured: boolean;
 }) {
+  const { setActiveProject } = useAppContext();
   const [spot, setSpot] = useState({ x: 50, y: 50, active: false });
   const isAi = project.category === "ai";
 
@@ -37,7 +41,7 @@ function ProjectCard({
       layout
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 10 }}
+      exit={{ opacity: 0, scale: 0.96 }}
       viewport={{ once: true, amount: 0.14 }}
       transition={{
         duration: 0.42,
@@ -46,7 +50,10 @@ function ProjectCard({
       }}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setSpot((prev) => ({ ...prev, active: false }))}
-      className="group relative overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] sm:p-6"
+      onClick={() => setActiveProject(project)}
+      className={`group relative cursor-pointer overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--border-strong)] ${
+        featured ? "md:col-span-2" : ""
+      }`}
     >
       {/* Subtle duotone pointer-tracking spotlight */}
       <div
@@ -54,118 +61,109 @@ function ProjectCard({
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: spot.active ? 1 : 0,
-          background: `radial-gradient(500px circle at ${spot.x}% ${spot.y}%, ${
+          background: `radial-gradient(520px circle at ${spot.x}% ${spot.y}%, ${
             isAi ? "var(--spotlight)" : "var(--spotlight-warm)"
           }, transparent 60%)`,
         }}
       />
 
-      <div className="relative">
-        <MediaFrame media={project.media} />
+      <div
+        className={`relative grid gap-5 ${
+          featured ? "md:grid-cols-[1.15fr_1fr] md:items-center" : ""
+        }`}
+      >
+        <MediaFrame media={project.media} projectId={project.id} />
 
-        {/* Project Header */}
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex flex-col justify-between">
           <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h3 className="text-lg font-semibold tracking-[-0.015em] text-[var(--text-primary)]">
-                {project.title}
-              </h3>
-              <span className="font-mono text-xs text-[var(--text-faint)]">
-                {project.year}
-              </span>
-              <span
-                className={`rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
-                  isAi
-                    ? "border-[var(--border-subtle)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "border-[var(--accent-warm-border)] bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]"
-                }`}
-              >
-                {isAi ? "AI System" : "Full-Stack"}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
+                    isAi
+                      ? "border-[var(--border-subtle)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                      : "border-[var(--accent-warm-border)] bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]"
+                  }`}
+                >
+                  {isAi ? "AI System" : "Full-Stack"}
+                </span>
+                <span className="font-mono text-xs text-[var(--text-faint)]">
+                  {project.year}
+                </span>
+              </div>
+
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--text-muted)] transition-colors group-hover:text-[var(--accent)]">
+                <Maximize2 className="h-3 w-3" />
+                <span>Inspect</span>
               </span>
             </div>
+
+            <h3 className="mt-3 text-lg font-semibold tracking-[-0.015em] text-[var(--text-primary)]">
+              {project.title}
+            </h3>
+
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
               {project.summary}
             </p>
+
+            {/* Tech tags */}
+            <ul
+              aria-label={`${project.title} technologies`}
+              className="mt-4 flex flex-wrap gap-1.5"
+            >
+              {project.tags.slice(0, 5).map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)]"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2.5 pt-0.5 font-mono text-xs">
-            {isExternalUrl(project.liveUrl) ? (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/link inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 text-[var(--accent)] transition-colors duration-150 hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-              >
-                <span>Live</span>
-                <ArrowUpRight className="h-3 w-3 transition-transform duration-150 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-              </a>
-            ) : (
-              <span
-                title="Add live deployment URL in src/data/portfolio.ts"
-                className="rounded-md border border-[var(--border-subtle)] px-2.5 py-1 text-[var(--text-faint)]"
-              >
-                Live —
-              </span>
-            )}
+          {/* Action Footer */}
+          <div className="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3.5 font-mono text-xs">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setActiveProject(project);
+              }}
+              className="cursor-pointer text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]"
+            >
+              Open Case Study →
+            </button>
 
-            {isExternalUrl(project.githubUrl) ? (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/link inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] px-2.5 py-1 text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--accent-warm-border)] hover:text-[var(--accent-warm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-              >
-                <span>GitHub</span>
-                <ArrowUpRight className="h-3 w-3 transition-transform duration-150 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-              </a>
-            ) : (
-              <span className="text-[var(--text-faint)]">GitHub —</span>
-            )}
+            <div
+              className="flex items-center gap-3"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {isExternalUrl(project.liveUrl) && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline"
+                >
+                  <span>Live</span>
+                  <ArrowUpRight className="h-3 w-3" />
+                </a>
+              )}
+              {isExternalUrl(project.githubUrl) && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/gh inline-flex items-center gap-1 text-[var(--text-muted)] transition-colors hover:text-[var(--accent-warm)]"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight className="h-3 w-3 transition-transform duration-150 group-hover/gh:translate-x-0.5 group-hover/gh:-translate-y-0.5" />
+                </a>
+              )}
+            </div>
           </div>
         </div>
-
-        {/* Inline monospace tech tags */}
-        <ul
-          aria-label={`${project.title} technologies`}
-          className="mt-4 flex flex-wrap gap-1.5"
-        >
-          {project.tags.slice(0, 5).map((tag) => (
-            <li
-              key={tag}
-              className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)] transition-colors duration-150 group-hover:border-[var(--border-strong)]"
-            >
-              {tag}
-            </li>
-          ))}
-        </ul>
-
-        {/* Engineering Write-Up (Problem / Built / Challenge) */}
-        <dl className="mt-5 space-y-2.5 border-t border-[var(--border-subtle)] pt-4 text-sm leading-[1.6]">
-          <div className="grid gap-1 sm:grid-cols-[96px_1fr] sm:gap-4">
-            <dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted)] sm:pt-0.5">
-              Problem
-            </dt>
-            <dd className="text-[var(--text-primary)]">
-              {project.writeup.problem}
-            </dd>
-          </div>
-          <div className="grid gap-1 sm:grid-cols-[96px_1fr] sm:gap-4">
-            <dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--accent)] sm:pt-0.5">
-              Built
-            </dt>
-            <dd className="text-[var(--text-primary)]">
-              {project.writeup.built}
-            </dd>
-          </div>
-          <div className="grid gap-1 sm:grid-cols-[96px_1fr] sm:gap-4">
-            <dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--accent-warm)] sm:pt-0.5">
-              Challenge
-            </dt>
-            <dd className="text-[var(--text-primary)]">
-              {project.writeup.challenge}
-            </dd>
-          </div>
-        </dl>
       </div>
     </motion.article>
   );
@@ -197,7 +195,7 @@ export function ProjectsSection() {
         >
           <p className="font-mono text-xs uppercase tracking-[0.08em] text-[var(--text-muted)]">
             <span className="text-[var(--accent-warm)]">03 /</span> Selected
-            Work
+            Work · Click any card for details
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-[var(--text-primary)] sm:text-[1.75rem]">
             Featured <span className="text-[var(--accent)]">Projects</span>
@@ -239,10 +237,19 @@ export function ProjectsSection() {
         </div>
       </div>
 
-      <motion.div layout className="space-y-8">
+      {/* Multi-column Bento Grid */}
+      <motion.div
+        layout
+        className="grid grid-cols-1 gap-5 md:grid-cols-2"
+      >
         <AnimatePresence mode="popLayout">
           {visibleProjects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              index={index}
+              featured={filter === "All" && index === 0}
+            />
           ))}
         </AnimatePresence>
       </motion.div>

@@ -127,8 +127,8 @@ export const portfolioData: PortfolioData = {
     codechefUrl: "https://www.codechef.com/users/daksh_d18",
     resumeUrl: "/resume.pdf",
     highlights: [
-      { value: "Full-Stack", label: "React · Django · FastAPI" },
       { value: "250+", label: "LeetCode & CodeChef" },
+      { value: "Full-Stack", label: "React · Django · FastAPI" },
       { value: "AI Systems", label: "RAG · ReAct · XGBoost" },
     ],
     portrait: {
@@ -346,11 +346,6 @@ export const portfolioData: PortfolioData = {
       tag: "3rd Prize",
     },
     {
-      title: "Google Cloud Study Jam",
-      detail: "Completed 11 Google Cloud skill badges and certificates",
-      tag: "11 Certificates",
-    },
-    {
       title: "Deep Learning RL Agents",
       detail:
         "Built Deep Q-Learning, A3C, PPO, and SAC agents for PacMan, Lunar Lander, and Kung Fu",
@@ -378,15 +373,14 @@ export const portfolioData: PortfolioData = {
         items: ["C++", "Python", "Java", "JavaScript", "TypeScript"],
       },
       {
-        category: "AI & Machine Learning",
+        category: "AI & ML",
         items: [
-          "Agentic AI & ReAct Agents",
-          "Gemini Function Calling",
-          "Hybrid RAG & Reranking",
-          "SentenceTransformers",
+          "Agentic AI",
+          "ReAct Agents",
+          "Hybrid RAG",
           "XGBoost",
-          "TensorFlow & CNN",
-          "RL (DQN, A3C, PPO, SAC)",
+          "TensorFlow",
+          "Deep RL",
         ],
       },
       {
@@ -394,8 +388,8 @@ export const portfolioData: PortfolioData = {
         items: [
           "React",
           "React Native",
-          "Node.js & Express",
-          "Django & DRF",
+          "Node.js",
+          "Django",
           "FastAPI",
           "REST APIs",
         ],
@@ -403,13 +397,12 @@ export const portfolioData: PortfolioData = {
       {
         category: "Databases & Tools",
         items: [
-          "PostgreSQL & pgvector",
-          "MySQL",
+          "PostgreSQL",
+          "pgvector",
           "MongoDB",
           "Firestore",
           "Git",
           "Postman",
-          "Figma",
         ],
       },
     ],

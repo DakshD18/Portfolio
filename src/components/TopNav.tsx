@@ -65,7 +65,7 @@ export function TopNav() {
         aria-hidden="true"
       />
 
-      <div className="mx-auto max-w-3xl px-4 pt-3 sm:px-6">
+      <div className="mx-auto max-w-5xl px-4 pt-3 sm:px-6">
         <div
           className={`flex items-center justify-between rounded-full border px-4 py-2 transition-all duration-200 backdrop-blur-md ${
             scrolled

@@ -10,7 +10,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[var(--border-subtle)] py-8">
-      <div className="mx-auto flex max-w-3xl flex-col gap-3 px-5 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p className="font-mono">
           © {currentYear} {footer.copyrightName}
         </p>
