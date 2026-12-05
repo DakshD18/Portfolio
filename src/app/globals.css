@@ -1,0 +1,86 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+}
+
+:root {
+  --bg-canvas: #111111;
+  --bg-surface: #161616;
+  --bg-subtle: #1c1c1c;
+  --bg-nav: rgba(17, 17, 17, 0.86);
+  --text-primary: #ededed;
+  --text-muted: #989898;
+  --text-faint: #6c6c6c;
+  --border-subtle: #242424;
+  --border-strong: #363636;
+
+  /* Primary: Crisp Cyan-Teal */
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-fg: #071e1b;
+  --accent-soft: rgba(45, 212, 191, 0.11);
+
+  /* Contrast Tint: Warm Amber-Orange */
+  --accent-warm: #fb923c;
+  --accent-warm-soft: rgba(251, 146, 60, 0.11);
+  --accent-warm-border: rgba(251, 146, 60, 0.26);
+
+  --spotlight: rgba(45, 212, 191, 0.08);
+  --spotlight-warm: rgba(251, 146, 60, 0.06);
+  --grid-dot: rgba(237, 237, 237, 0.075);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3),
+    0 12px 28px -12px rgba(0, 0, 0, 0.5);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-fg);
+  }
+}
+
+.hero-dot-grid {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(
+    ellipse 78% 68% at 50% 32%,
+    #000 18%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 68% at 50% 32%,
+    #000 18%,
+    transparent 100%
+  );
+}
