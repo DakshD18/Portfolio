@@ -87,7 +87,6 @@ export interface PortfolioData {
     university: string;
     location: string;
     period: string;
-    cgpa: string;
     coursework: string[];
   };
   achievements: AchievementItem[];
@@ -116,8 +115,8 @@ export const portfolioData: PortfolioData = {
     status: "Pune, India · Computer Engineering",
     headlineIntro:
       "I build full-stack web applications and practical AI tools—from Django/FastAPI backends and React interfaces to grounded RAG and ReAct agent pipelines.",
-    primaryCtaLabel: "View Projects",
-    primaryCtaHref: "#work",
+    primaryCtaLabel: "View Arsenal",
+    primaryCtaHref: "#experience",
     email: "dakshdhok18@gmail.com",
     phone: "+91 7038007517",
     githubHandle: "github.com/DakshD18",
@@ -138,9 +137,10 @@ export const portfolioData: PortfolioData = {
     },
   },
   navigation: [
+    { label: "Home", href: "#top" },
+    { label: "Projects", href: "#work" },
     { label: "Arsenal", href: "#experience" },
     { label: "About", href: "#about" },
-    { label: "Projects", href: "#work" },
     { label: "Connect", href: "#contact" },
   ],
   projects: [
@@ -319,7 +319,6 @@ export const portfolioData: PortfolioData = {
     university: "Savitribai Phule Pune University",
     location: "Pune, Maharashtra",
     period: "Sept 2024 – 2028",
-    cgpa: "8.80 / 10",
     coursework: [
       "Data Structures & Algorithms",
       "Object-Oriented Programming",
@@ -365,7 +364,7 @@ export const portfolioData: PortfolioData = {
   about: {
     heading: "Technical Stack",
     paragraphs: [
-      "Currently pursuing a B.E. in Computer Engineering at PCCOER (8.80 CGPA), splitting time between backend systems, agentic AI workflows using Hybrid RAG and function calling, and competitive programming.",
+      "Currently pursuing a B.E. in Computer Engineering at PCCOER, splitting time between backend systems, agentic AI workflows using Hybrid RAG and function calling, and competitive programming.",
     ],
     tools: [
       {

@@ -26,8 +26,8 @@ export default function HomePage() {
       <ScrollTopButton />
       <main id="main-content" className="mx-auto max-w-5xl px-5 sm:px-6">
         <HeroSection />
-        <ExperienceSection />
         <ProjectsSection />
+        <ExperienceSection />
         <ContactSection />
       </main>
       <Footer />

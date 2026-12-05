@@ -16,6 +16,8 @@ const ROTATING_LINES = [
 
 type TerminalTab = "whoami" | "stack" | "focus";
 
+const TERMINAL_TABS: TerminalTab[] = ["whoami", "stack", "focus"];
+
 const TERMINAL_CONTENT: Record<
   TerminalTab,
   { command: string; lines: { key: string; value: string; accent?: "teal" | "warm" }[] }
@@ -25,7 +27,7 @@ const TERMINAL_CONTENT: Record<
     lines: [
       { key: "role", value: "Computer Engineering · 3rd Year", accent: "teal" },
       { key: "city", value: "Pune, Maharashtra, India" },
-      { key: "cgpa", value: "8.80 / 10 (PCCOER)", accent: "warm" },
+      { key: "college", value: "PCCOER, Pune", accent: "warm" },
     ],
   },
   stack: {
@@ -49,14 +51,14 @@ const TERMINAL_CONTENT: Record<
 export function HeroSection() {
   const { profile } = portfolioData;
   const { setResumeOpen } = useAppContext();
-  const [lineIndex, setLineIndex] = useState(0);
-  const [tab, setTab] = useState<TerminalTab>("whoami");
+  const [tick, setTick] = useState(0);
   const [istTime, setIstTime] = useState<string>("");
 
+  // Synchronized 4-second rotation for both the headline ticker and terminal tabs
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setLineIndex((prev) => (prev + 1) % ROTATING_LINES.length);
-    }, 3000);
+      setTick((prev) => (prev + 1) % ROTATING_LINES.length);
+    }, 4000);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -75,6 +77,9 @@ export function HeroSection() {
     return () => window.clearInterval(id);
   }, []);
 
+  const lineIndex = tick % ROTATING_LINES.length;
+  const tab = TERMINAL_TABS[tick % TERMINAL_TABS.length];
+
   const hasValidEmail =
     profile.email.includes("@") && !profile.email.startsWith("[");
   const emailHref = hasValidEmail ? `mailto:${profile.email}` : "#contact";
@@ -82,7 +87,7 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-[var(--border-subtle)] pt-12 pb-16 sm:pt-16 sm:pb-20"
+      className="relative scroll-mt-24 overflow-hidden border-b border-[var(--border-subtle)] pt-10 pb-12 sm:pt-12 sm:pb-14"
     >
       {/* Subtle architectural dot grid behind hero */}
       <div
@@ -121,7 +126,7 @@ export function HeroSection() {
             <span className="text-[var(--accent)]">Dhok</span>
           </motion.h1>
 
-          {/* Dynamic animated focus ticker */}
+          {/* Dynamic animated focus ticker (4s synchronized) */}
           <div className="mt-4 h-6 overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.p
@@ -177,12 +182,12 @@ export function HeroSection() {
             className="mt-5 flex flex-wrap items-center gap-4 text-sm"
           >
             <a
-              href={profile.githubUrl}
+              href={profile.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-1 font-mono text-xs text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--accent)]"
             >
-              <span>{profile.githubHandle}</span>
+              <span>LinkedIn</span>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
@@ -195,19 +200,19 @@ export function HeroSection() {
               className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--accent-warm)]"
             >
               <Mail className="h-3.5 w-3.5" />
-              <span>{profile.email}</span>
+              <span>Mail</span>
             </a>
           </motion.div>
         </div>
 
-        {/* Right Column: Interactive Engineer Workbench + Symmetric Bottom Tiles */}
+        {/* Right Column: Auto-cycling Engineer Workbench + Symmetric Bottom Tiles */}
         <motion.div
           initial={{ opacity: 0, y: 16, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.14, ease }}
           className="grid grid-cols-2 gap-3"
         >
-          {/* Interactive Terminal Bento Card */}
+          {/* Interactive + Auto-Scrolling Terminal Bento Card */}
           <div className="card-bevel col-span-2 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)]">
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-2.5">
               <div className="flex items-center gap-2 font-mono text-[11px] text-[var(--text-muted)]">
@@ -216,13 +221,13 @@ export function HeroSection() {
               </div>
 
               <div className="flex items-center gap-1">
-                {(["whoami", "stack", "focus"] as TerminalTab[]).map((key) => {
+                {TERMINAL_TABS.map((key, idx) => {
                   const active = tab === key;
                   return (
                     <button
                       key={key}
                       type="button"
-                      onClick={() => setTab(key)}
+                      onClick={() => setTick(idx)}
                       className={`relative cursor-pointer rounded-md px-2 py-0.5 font-mono text-[10px] transition-colors ${
                         active
                           ? "text-[var(--text-primary)]"
@@ -248,50 +253,54 @@ export function HeroSection() {
             </div>
 
             <div className="p-4 font-mono text-xs">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={tab}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.16, ease }}
-                >
-                  <p className="text-[11px] text-[var(--text-faint)]">
-                    <span className="text-[var(--accent)]">$</span>{" "}
-                    {TERMINAL_CONTENT[tab].command}
-                  </p>
-                  <dl className="mt-2.5 space-y-1.5">
-                    {TERMINAL_CONTENT[tab].lines.map((row) => (
-                      <div
-                        key={row.key}
-                        className="grid grid-cols-[72px_1fr] gap-2"
-                      >
-                        <dt className="text-[var(--text-faint)]">{row.key}:</dt>
-                        <dd
-                          className={
-                            row.accent === "teal"
-                              ? "text-[var(--accent)]"
-                              : row.accent === "warm"
-                                ? "text-[var(--accent-warm)]"
-                                : "text-[var(--text-primary)]"
-                          }
+              <div className="min-h-[96px] overflow-hidden">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={tab}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -12 }}
+                    transition={{ duration: 0.28, ease }}
+                  >
+                    <p className="text-[11px] text-[var(--text-faint)]">
+                      <span className="text-[var(--accent)]">$</span>{" "}
+                      {TERMINAL_CONTENT[tab].command}
+                    </p>
+                    <dl className="mt-2.5 space-y-1.5">
+                      {TERMINAL_CONTENT[tab].lines.map((row) => (
+                        <div
+                          key={row.key}
+                          className="grid grid-cols-[72px_1fr] gap-2"
                         >
-                          {row.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </motion.div>
-              </AnimatePresence>
+                          <dt className="text-[var(--text-faint)]">
+                            {row.key}:
+                          </dt>
+                          <dd
+                            className={
+                              row.accent === "teal"
+                                ? "text-[var(--accent)]"
+                                : row.accent === "warm"
+                                  ? "text-[var(--accent-warm)]"
+                                  : "text-[var(--text-primary)]"
+                            }
+                          >
+                            {row.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
 
-              <div className="mt-3.5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-2.5 text-[10px] text-[var(--text-faint)]">
-                <span>Click tabs to inspect</span>
+              <div className="mt-3 flex items-center justify-between border-t border-[var(--border-subtle)] pt-2.5 text-[10px] text-[var(--text-faint)]">
+                <span>Auto-cycles every 4s · click tabs</span>
                 <span>{istTime || "Pune · IST"}</span>
               </div>
             </div>
           </div>
 
-          {/* Bottom Row: Two Perfectly Aligned Symmetric Bento Tiles */}
+          {/* Bottom Row: 250+ LeetCode & CodeChef + GitHub */}
           <a
             href={profile.leetcodeUrl}
             target="_blank"
@@ -310,17 +319,19 @@ export function HeroSection() {
           </a>
 
           <a
-            href="#work"
+            href={profile.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="card-bevel group flex min-h-[104px] flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
           >
             <div className="flex items-center justify-between gap-2">
-              <p className="font-mono text-sm font-semibold tracking-tight text-[var(--accent)]">
-                Full-Stack + AI
+              <p className="font-mono text-base font-semibold tracking-tight text-[var(--accent)]">
+                GitHub
               </p>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-faint)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]" />
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-faint)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]" />
             </div>
             <p className="font-mono text-[11px] leading-snug text-[var(--text-muted)]">
-              React · Django · RAG · XGBoost
+              {profile.githubHandle}
             </p>
           </a>
         </motion.div>

@@ -46,7 +46,7 @@ export function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="scroll-mt-20 py-16 sm:py-20">
+    <section id="contact" className="scroll-mt-20 py-11 sm:py-14">
       <div className="grid gap-8 lg:grid-cols-[1.1fr_0.95fr] lg:items-center">
         {/* Left: Invitation + Email Copy */}
         <motion.div

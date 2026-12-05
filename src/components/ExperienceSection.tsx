@@ -57,26 +57,26 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="scroll-mt-20 border-b border-[var(--border-subtle)] py-16 sm:py-20"
+      className="scroll-mt-20 border-b border-[var(--border-subtle)] py-11 sm:py-14"
     >
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.4, ease }}
-        className="mb-8"
+        className="mb-6"
       >
         <p className="font-mono text-xs uppercase tracking-[0.08em] text-[var(--text-muted)]">
-          <span className="text-[var(--accent-warm)]">01 /</span> Technical
+          <span className="text-[var(--accent-warm)]">02 /</span> Technical
           Stack &amp; Education
         </p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-[var(--text-primary)] sm:text-[1.75rem]">
+        <h2 className="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-[var(--text-primary)] sm:text-[1.75rem]">
           <span className="text-[var(--accent)]">Arsenal</span>
         </h2>
       </motion.div>
 
       {/* Evenly Sized 2x2 Stack Grid + Education Card */}
-      <div className="grid items-stretch gap-5 lg:grid-cols-[1.2fr_0.9fr]">
+      <div className="grid items-stretch gap-4 lg:grid-cols-[1.22fr_0.88fr]">
         <motion.dl
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -84,32 +84,41 @@ export function ExperienceSection() {
           transition={{ duration: 0.45, ease }}
           className="grid grid-cols-1 gap-3.5 sm:grid-cols-2"
         >
-          {about.tools.map((group, idx) => (
-            <div
-              key={group.category}
-              className="card-bevel group flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)]"
-            >
-              <dt
-                className={`font-mono text-[11px] uppercase tracking-[0.06em] ${
-                  idx % 2 === 0
-                    ? "text-[var(--accent)]"
-                    : "text-[var(--accent-warm)]"
-                }`}
+          {about.tools.map((group, idx) => {
+            const hasOddItem = group.items.length % 2 === 1;
+            return (
+              <div
+                key={group.category}
+                className="card-bevel group flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)]"
               >
-                {group.category}
-              </dt>
-              <dd className="mt-3 flex flex-wrap gap-1.5">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-primary)] transition-colors group-hover:border-[var(--border-strong)]"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </dd>
-            </div>
-          ))}
+                <dt
+                  className={`font-mono text-[11px] uppercase tracking-[0.06em] ${
+                    idx % 2 === 0
+                      ? "text-[var(--accent)]"
+                      : "text-[var(--accent-warm)]"
+                  }`}
+                >
+                  {group.category}
+                </dt>
+                <dd className="mt-3 grid flex-1 grid-cols-2 gap-2">
+                  {group.items.map((item, itemIdx) => {
+                    const isLastOdd =
+                      hasOddItem && itemIdx === group.items.length - 1;
+                    return (
+                      <span
+                        key={item}
+                        className={`flex items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-2 text-center font-mono text-xs font-medium text-[var(--text-primary)] transition-colors group-hover:border-[var(--border-strong)] ${
+                          isLastOdd ? "col-span-2" : ""
+                        }`}
+                      >
+                        {item}
+                      </span>
+                    );
+                  })}
+                </dd>
+              </div>
+            );
+          })}
         </motion.dl>
 
         {/* Education Card with Coursework Open by Default */}
@@ -121,18 +130,13 @@ export function ExperienceSection() {
           className="card-bevel flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-card)]"
         >
           <div>
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--accent)]">
-                  Education · {education.period}
-                </p>
-                <h3 className="mt-1.5 text-base font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
-                  {education.degree}
-                </h3>
-              </div>
-              <span className="shrink-0 rounded-md border border-[var(--accent-warm-border)] bg-[var(--accent-warm-soft)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--accent-warm)]">
-                {education.cgpa}
-              </span>
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--accent)]">
+                Education · {education.period}
+              </p>
+              <h3 className="mt-1.5 text-base font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
+                {education.degree}
+              </h3>
             </div>
 
             <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
@@ -191,19 +195,19 @@ export function ExperienceSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.18 }}
         transition={{ duration: 0.45, ease }}
-        className="mt-16 scroll-mt-24 border-t border-[var(--border-subtle)] pt-14"
+        className="mt-9 scroll-mt-24 border-t border-[var(--border-subtle)] pt-9"
       >
         <p className="font-mono text-xs uppercase tracking-[0.08em] text-[var(--text-muted)]">
-          <span className="text-[var(--accent-warm)]">02 /</span> About Me
+          <span className="text-[var(--accent-warm)]">03 /</span> About Me
         </p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-[var(--text-primary)] sm:text-[1.75rem]">
+        <h2 className="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-[var(--text-primary)] sm:text-[1.75rem]">
           <span className="text-[var(--accent-warm)]">Know Me As</span>{" "}
           Developer
         </h2>
 
-        <div className="mt-6 grid items-start gap-6 lg:grid-cols-[0.98fr_1.02fr]">
+        <div className="mt-5 grid items-stretch gap-5 lg:grid-cols-[0.98fr_1.02fr]">
           {/* Left: Bio + Interactive 2x2 Pillar Selector & Dynamic Stage */}
-          <div className="space-y-4">
+          <div className="flex flex-col gap-3.5">
             <div className="space-y-3 text-[15px] leading-[1.65] text-[var(--text-muted)]">
               {about.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -214,7 +218,7 @@ export function ExperienceSection() {
             <div
               role="tablist"
               aria-label="Developer disciplines"
-              className="grid grid-cols-2 gap-2.5 pt-1"
+              className="grid grid-cols-2 gap-2.5"
             >
               {FOCUS_PILLARS.map((pillar) => {
                 const isActive = activePillarId === pillar.id;
@@ -251,8 +255,8 @@ export function ExperienceSection() {
               })}
             </div>
 
-            {/* Dynamic Detail Stage */}
-            <div className="card-bevel overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)]">
+            {/* Dynamic Detail Stage — stretches cleanly to align bottom with Achievements */}
+            <div className="card-bevel flex flex-1 flex-col justify-between overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-card)]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activePillar.id}
@@ -260,24 +264,28 @@ export function ExperienceSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.18, ease }}
+                  className="flex h-full flex-col justify-between gap-4"
                 >
-                  <p
-                    className={`font-mono text-[11px] uppercase tracking-[0.06em] ${
-                      activePillar.accent === "warm"
-                        ? "text-[var(--accent-warm)]"
-                        : "text-[var(--accent)]"
-                    }`}
-                  >
-                    {activePillar.title}
-                  </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)] sm:text-[13px]">
-                    {activePillar.detail}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
+                  <div>
+                    <p
+                      className={`font-mono text-[11px] uppercase tracking-[0.06em] ${
+                        activePillar.accent === "warm"
+                          ? "text-[var(--accent-warm)]"
+                          : "text-[var(--accent)]"
+                      }`}
+                    >
+                      {activePillar.title}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                      {activePillar.detail}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 border-t border-[var(--border-subtle)] pt-3.5">
                     {activePillar.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-primary)]"
+                        className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-primary)]"
                       >
                         {tag}
                       </span>
@@ -289,7 +297,7 @@ export function ExperienceSection() {
           </div>
 
           {/* Right: Achievements & Certifications Bento */}
-          <div className="card-bevel rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-card)]">
+          <div className="card-bevel flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-card)]">
             <div className="flex items-baseline justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
               <h3 className="text-sm font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
                 Achievements &amp; Certifications

@@ -9,7 +9,7 @@ import { useAppContext } from "./Providers";
 export function TopNav() {
   const { profile, navigation } = portfolioData;
   const { setCommandOpen } = useAppContext();
-  const [activeSection, setActiveSection] = useState<string>("#experience");
+  const [activeSection, setActiveSection] = useState<string>("#top");
   const [scrolled, setScrolled] = useState(false);
 
   const { scrollYProgress } = useScroll();
@@ -21,7 +21,11 @@ export function TopNav() {
 
   useEffect(() => {
     function onScroll() {
-      setScrolled(window.scrollY > 18);
+      const y = window.scrollY;
+      setScrolled(y > 18);
+      if (y < 100) {
+        setActiveSection("#top");
+      }
     }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -29,7 +33,7 @@ export function TopNav() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ["experience", "about", "work", "contact"];
+    const sectionIds = ["top", "work", "experience", "about", "contact"];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -38,13 +42,17 @@ export function TopNav() {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        if (window.scrollY < 100) {
+          setActiveSection("#top");
+          return;
+        }
         for (const entry of entries) {
           if (entry.isIntersecting) {
             setActiveSection(`#${entry.target.id}`);
           }
         }
       },
-      { rootMargin: "-35% 0px -50% 0px", threshold: 0.01 }
+      { rootMargin: "-30% 0px -55% 0px", threshold: 0.01 }
     );
 
     elements.forEach((el) => observer.observe(el));

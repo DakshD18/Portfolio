@@ -37,6 +37,28 @@ export function CommandPalette() {
   const actions = useMemo<CommandAction[]>(() => {
     const items: CommandAction[] = [
       {
+        id: "nav-top",
+        group: "Navigate",
+        label: "Go to Home",
+        hint: "#top",
+        icon: "hash",
+        onSelect: () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          setCommandOpen(false);
+        },
+      },
+      {
+        id: "nav-work",
+        group: "Navigate",
+        label: "Go to Featured Projects",
+        hint: "#work",
+        icon: "hash",
+        onSelect: () => {
+          document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+          setCommandOpen(false);
+        },
+      },
+      {
         id: "nav-experience",
         group: "Navigate",
         label: "Go to Arsenal (Stack & Education)",
@@ -59,17 +81,6 @@ export function CommandPalette() {
           document
             .getElementById("about")
             ?.scrollIntoView({ behavior: "smooth" });
-          setCommandOpen(false);
-        },
-      },
-      {
-        id: "nav-work",
-        group: "Navigate",
-        label: "Go to Featured Projects",
-        hint: "#work",
-        icon: "hash",
-        onSelect: () => {
-          document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
           setCommandOpen(false);
         },
       },

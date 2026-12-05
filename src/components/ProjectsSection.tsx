@@ -184,9 +184,9 @@ export function ProjectsSection() {
   return (
     <section
       id="work"
-      className="scroll-mt-20 border-b border-[var(--border-subtle)] py-16 sm:py-20"
+      className="scroll-mt-20 border-b border-[var(--border-subtle)] py-11 sm:py-14"
     >
-      <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -194,7 +194,7 @@ export function ProjectsSection() {
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="font-mono text-xs uppercase tracking-[0.08em] text-[var(--text-muted)]">
-            <span className="text-[var(--accent-warm)]">03 /</span> Selected
+            <span className="text-[var(--accent-warm)]">01 /</span> Selected
             Work · Click any card for details
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-[var(--text-primary)] sm:text-[1.75rem]">
