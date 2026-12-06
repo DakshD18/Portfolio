@@ -77,18 +77,16 @@ export function ExperienceSection() {
 
       {/* Evenly Sized 2x2 Stack Grid + Education Card */}
       <div className="grid items-stretch gap-4 lg:grid-cols-[1.22fr_0.88fr]">
-        <motion.dl
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45, ease }}
-          className="grid grid-cols-1 gap-3.5 sm:grid-cols-2"
-        >
+        <dl className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           {about.tools.map((group, idx) => {
             const hasOddItem = group.items.length % 2 === 1;
             return (
-              <div
+              <motion.div
                 key={group.category}
+                initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.4, delay: idx * 0.07, ease }}
                 className="card-bevel group flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)]"
               >
                 <dt
@@ -116,17 +114,17 @@ export function ExperienceSection() {
                     );
                   })}
                 </dd>
-              </div>
+              </motion.div>
             );
           })}
-        </motion.dl>
+        </dl>
 
         {/* Education Card with Coursework Open by Default */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45, delay: 0.06, ease }}
+          initial={{ opacity: 0, y: 20, scale: 0.96 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.44, delay: 0.16, ease }}
           className="card-bevel flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-card)]"
         >
           <div>
@@ -256,7 +254,13 @@ export function ExperienceSection() {
             </div>
 
             {/* Dynamic Detail Stage — stretches cleanly to align bottom with Achievements */}
-            <div className="card-bevel flex flex-1 flex-col justify-between overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-card)]">
+            <motion.div
+              initial={{ opacity: 0, y: 18, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.42, delay: 0.08, ease }}
+              className="card-bevel flex flex-1 flex-col justify-between overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-card)]"
+            >
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activePillar.id}
@@ -293,11 +297,17 @@ export function ExperienceSection() {
                   </div>
                 </motion.div>
               </AnimatePresence>
-            </div>
+            </motion.div>
           </div>
 
           {/* Right: Achievements & Certifications Bento */}
-          <div className="card-bevel flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-card)]">
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.44, delay: 0.12, ease }}
+            className="card-bevel flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-card)]"
+          >
             <div className="flex items-baseline justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
               <h3 className="text-sm font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
                 Achievements &amp; Certifications
@@ -309,8 +319,12 @@ export function ExperienceSection() {
 
             <ul className="divide-y divide-[var(--border-subtle)]">
               {achievements.map((item, idx) => (
-                <li
+                <motion.li
                   key={item.title}
+                  initial={{ opacity: 0, x: -8 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.34, delay: idx * 0.05, ease }}
                   className="flex flex-col gap-1.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
                 >
                   <div>
@@ -330,7 +344,7 @@ export function ExperienceSection() {
                   >
                     {item.tag}
                   </span>
-                </li>
+                </motion.li>
               ))}
             </ul>
 
@@ -344,11 +358,11 @@ export function ExperienceSection() {
                   className="group inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)]"
                 >
                   <span>{cert.title}</span>
-                  <ArrowUpRight className="h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="h-3 w-3 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
       </motion.div>
     </section>

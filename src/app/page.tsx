@@ -24,7 +24,7 @@ export default function HomePage() {
       <ResumeModal />
       <ToastBanner />
       <ScrollTopButton />
-      <main id="main-content" className="mx-auto max-w-5xl px-5 sm:px-6">
+      <main id="main-content" className="mx-auto max-w-5xl px-4 sm:px-6">
         <HeroSection />
         <ProjectsSection />
         <ExperienceSection />

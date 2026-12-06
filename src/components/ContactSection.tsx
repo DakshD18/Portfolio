@@ -109,19 +109,21 @@ export function ContactSection() {
         </motion.div>
 
         {/* Right: 2D Connect Bento Grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.42, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-2 gap-3"
-        >
+        <div className="grid grid-cols-2 gap-3">
           {socialTiles.map((tile, idx) => (
-            <a
+            <motion.a
               key={tile.label}
               href={tile.href}
               target="_blank"
               rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 18, scale: 0.94 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{
+                duration: 0.38,
+                delay: idx * 0.06,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="group rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
             >
               <div className="flex items-center justify-between">
@@ -139,12 +141,20 @@ export function ContactSection() {
               <p className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">
                 {tile.sub}
               </p>
-            </a>
+            </motion.a>
           ))}
 
-          <button
+          <motion.button
             type="button"
             onClick={() => setResumeOpen(true)}
+            initial={{ opacity: 0, y: 18, scale: 0.95 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{
+              duration: 0.4,
+              delay: 0.24,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="group col-span-2 flex cursor-pointer items-center justify-between rounded-xl border border-[var(--accent-warm-border)] bg-[var(--accent-warm-soft)] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-warm)]"
           >
             <div className="flex items-center gap-3">
@@ -159,8 +169,8 @@ export function ContactSection() {
               </div>
             </div>
             <ArrowUpRight className="h-4 w-4 text-[var(--accent-warm)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
-        </motion.div>
+          </motion.button>
+        </div>
       </div>
     </section>
   );

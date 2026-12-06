@@ -39,13 +39,13 @@ function ProjectCard({
     <motion.article
       id={`project-${project.id}`}
       layout
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 24, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.96 }}
-      viewport={{ once: true, amount: 0.14 }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{
-        duration: 0.42,
-        delay: index * 0.05,
+        duration: 0.44,
+        delay: index * 0.06,
         ease: [0.22, 1, 0.36, 1],
       }}
       onMouseMove={handleMouseMove}
