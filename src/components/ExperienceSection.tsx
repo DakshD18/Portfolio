@@ -11,11 +11,11 @@ const FOCUS_PILLARS = [
   {
     id: "ai",
     short: "AI",
-    title: "Artificial Intelligence",
+    title: "Generative AI & Agentic Systems",
     accent: "teal" as const,
-    tags: ["Agentic AI", "Gemini ReAct", "Hybrid RAG", "Tree-sitter", "pgvector"],
+    tags: ["LangGraph", "LangChain", "Hybrid RAG", "DeepEval", "pgvector"],
     detail:
-      "Designing multi-step ReAct agents with function calling, Tree-sitter AST code parsing, and pgvector Hybrid RAG pipelines grounded in exact source references.",
+      "Designing multi-agent LangGraph + LangChain workflows, Gemini ReAct loops with function calling, Tree-sitter AST parsing, and DeepEval-verified RAG pipelines.",
   },
   {
     id: "ml",
@@ -24,16 +24,16 @@ const FOCUS_PILLARS = [
     accent: "warm" as const,
     tags: ["XGBoost", "TensorFlow", "CNN", "SentenceTransformers", "DQN / PPO / SAC"],
     detail:
-      "Building tabular predictive models with XGBoost, convolutional architectures in TensorFlow, semantic rerankers, and Deep RL agents for PacMan, Lunar Lander, and Kung Fu.",
+      "Building tabular predictive models with XGBoost (91.5% accuracy on 5,000 inventory records), CNNs in TensorFlow, and Deep RL agents for PacMan, Lunar Lander, and Kung Fu.",
   },
   {
     id: "fullstack",
     short: "Full-Stack",
     title: "Full-Stack Development",
     accent: "teal" as const,
-    tags: ["React", "React Native", "Django REST", "FastAPI", "PostgreSQL"],
+    tags: ["FastAPI", "Django", "React", "Celery + Redis", "PostgreSQL"],
     detail:
-      "Shipping end-to-end web and mobile products—covering REST APIs, database modeling, offline-tolerant mobile sync, and responsive frontend interfaces.",
+      "Shipping end-to-end web and mobile products—covering REST APIs, Celery/Redis async task queues, database modeling, and responsive React + React Native interfaces.",
   },
   {
     id: "competitive",
@@ -42,7 +42,7 @@ const FOCUS_PILLARS = [
     accent: "warm" as const,
     tags: ["C++", "Python", "150+ LeetCode", "100+ CodeChef", "DSA"],
     detail:
-      "Solved 250+ algorithmic challenges across LeetCode and CodeChef with a focus on graphs, dynamic programming, greedy optimization, and clean complexity bounds.",
+      "Solved 250+ algorithmic problems across LeetCode and CodeChef with a focus on data structures, graphs, dynamic programming, and clean complexity bounds.",
   },
 ];
 

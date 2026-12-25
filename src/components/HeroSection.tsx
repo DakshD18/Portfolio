@@ -9,8 +9,8 @@ import { useAppContext } from "./Providers";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const ROTATING_LINES = [
-  "Building Agentic AI & Hybrid RAG Systems",
-  "Shipping Full-Stack Web & Mobile Products",
+  "Building Multi-Agent Workflows with LangGraph & RAG",
+  "Shipping FastAPI, Django & React Full-Stack Apps",
   "250+ Problems Solved on LeetCode & CodeChef",
 ];
 
@@ -25,24 +25,24 @@ const TERMINAL_CONTENT: Record<
   whoami: {
     command: "cat profile.json",
     lines: [
-      { key: "role", value: "Computer Engineering · 3rd Year", accent: "teal" },
+      { key: "role", value: "AI & Full-Stack Developer", accent: "teal" },
       { key: "city", value: "Pune, Maharashtra, India" },
-      { key: "college", value: "PCCOER, Pune", accent: "warm" },
+      { key: "college", value: "PCCOER · B.E. Computer Eng.", accent: "warm" },
     ],
   },
   stack: {
     command: "ls ./core-stack",
     lines: [
-      { key: "web", value: "React · Next.js · Django · FastAPI", accent: "teal" },
-      { key: "ai", value: "Gemini ReAct · pgvector RAG · XGBoost", accent: "warm" },
-      { key: "lang", value: "TypeScript · Python · C++ · Java" },
+      { key: "web", value: "FastAPI · Django · React · Celery", accent: "teal" },
+      { key: "ai", value: "LangGraph · pgvector RAG · DeepEval", accent: "warm" },
+      { key: "lang", value: "Python · C++ · TypeScript · SQL" },
     ],
   },
   focus: {
     command: "git status --now",
     lines: [
-      { key: "building", value: "Agentic code & inventory tooling", accent: "teal" },
-      { key: "solving", value: "Graphs, DP & System Design", accent: "warm" },
+      { key: "building", value: "3-agent PR review & ML stock apps", accent: "teal" },
+      { key: "infra", value: "Redis · PostgreSQL · Async Queues", accent: "warm" },
       { key: "status", value: "Open to SWE & AI Internships" },
     ],
   },

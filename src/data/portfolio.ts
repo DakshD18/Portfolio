@@ -112,9 +112,9 @@ export interface PortfolioData {
 export const portfolioData: PortfolioData = {
   profile: {
     name: "Daksh Dhok",
-    status: "Pune, India · Computer Engineering",
+    status: "Pune, India · AI & Full-Stack Developer",
     headlineIntro:
-      "I build full-stack web applications and practical AI tools—from Django/FastAPI backends and React interfaces to grounded RAG and ReAct agent pipelines.",
+      "I build full-stack web apps and agentic AI systems—from FastAPI and Django backends with React interfaces to LangGraph workflows and RAG pipelines.",
     primaryCtaLabel: "View Arsenal",
     primaryCtaHref: "#experience",
     email: "dakshdhok18@gmail.com",
@@ -127,8 +127,8 @@ export const portfolioData: PortfolioData = {
     resumeUrl: "/resume.pdf",
     highlights: [
       { value: "250+", label: "LeetCode & CodeChef" },
-      { value: "Full-Stack", label: "React · Django · FastAPI" },
-      { value: "AI Systems", label: "RAG · ReAct · XGBoost" },
+      { value: "Full-Stack", label: "FastAPI · Django · React" },
+      { value: "AI Systems", label: "LangGraph · RAG · DeepEval" },
     ],
     portrait: {
       src: null,
@@ -150,31 +150,31 @@ export const portfolioData: PortfolioData = {
       year: "2026",
       category: "ai",
       summary:
-        "Agentic AI developer platform to understand codebases, investigate bugs, and preview what could break before changing code.",
+        "Agentic AI platform for codebase understanding and automated PR review using Hybrid RAG, Tree-sitter AST parsing, and a 3-agent LangGraph pipeline.",
       tags: [
-        "Django REST",
+        "Django",
         "React + TS",
-        "Gemini ReAct",
-        "pgvector RAG",
-        "Tree-sitter",
+        "LangGraph",
+        "Celery + Redis",
+        "DeepEval",
       ],
       liveUrl: null,
       githubUrl: "https://github.com/DakshD18/RepoMind_Nexus",
       media: {
         type: "video",
         src: null,
-        alt: "RepoMind Nexus interface showing dependency tracking, codebase chat, and cited references",
+        alt: "RepoMind Nexus interface showing Hybrid RAG, Tree-sitter AST parsing, and 3-agent PR review",
         placeholderTitle: "RepoMind Nexus · Demo Capture",
         placeholderHint:
           "Drop screenshot or .mp4/.webm at public/media/repomind-nexus.mp4",
       },
       writeup: {
         problem:
-          "Navigating unfamiliar codebases to trace bugs or estimate the blast radius of a refactor takes hours of manual file jumping.",
+          "Reviewing pull requests and tracing unfamiliar codebases takes manual file jumping and misses hidden dependency breaks.",
         built:
-          "Built codebase chat, dependency tracking, and health metrics using Tree-sitter AST parsing, PostgreSQL + pgvector hybrid RAG, and Gemini ReAct agents with function calling.",
+          "Combined pgvector Hybrid RAG, Tree-sitter AST parsing, a Gemini ReAct loop, and a 3-agent LangGraph + LangChain PR review pipeline backed by Celery and Redis.",
         challenge:
-          "Grounded agent responses in exact file symbols and line references by resolving AST call graphs and reranking retrieved chunks before passing context to Gemini.",
+          "Validated on a 22-case DeepEval benchmark—reaching 100% citation validity (64/64), 1.00 tool correctness, ~50 ms p50 semantic cache hits, and 7.26 s median PR audit latency.",
       },
     },
     {
@@ -183,25 +183,25 @@ export const portfolioData: PortfolioData = {
       year: "2026",
       category: "ai",
       summary:
-        "Full-stack pharmaceutical inventory management system with an XGBoost model that predicts dead stock and flags slow-moving medicine.",
+        "Full-stack inventory management system powered by an XGBoost dead-stock model flagging at-risk medicines up to 30 days before expiry.",
       tags: ["FastAPI", "XGBoost", "Python", "React"],
       liveUrl: null,
       githubUrl: "https://github.com/DakshD18/medi_stock_ai",
       media: {
         type: "video",
         src: null,
-        alt: "Medi-Stock AI inventory dashboard showing dead-stock predictions and slow-moving medicine alerts",
+        alt: "Medi-Stock AI inventory dashboard showing dead-stock predictions and expiry alerts",
         placeholderTitle: "Medi-Stock AI · Demo Capture",
         placeholderHint:
           "Drop screenshot or .mp4/.webm at public/media/medi-stock-ai.mp4",
       },
       writeup: {
         problem:
-          "Pharmacies tie up working capital in slow-moving medicine batches that expire on shelves while essentials face stockouts.",
+          "Pharmacies lose money when slow-moving medicine stock expires unsold while fast-moving essentials run low.",
         built:
-          "Developed a FastAPI backend and responsive React frontend integrated with an XGBoost prediction pipeline that scores inventory velocity and flags likely dead stock.",
+          "Built a FastAPI backend and responsive React frontend powered by an XGBoost model that forecasts slow-moving stock and triggers early expiry alerts.",
         challenge:
-          "Prevented occasional bulk orders from masking stagnant medicine batches by engineering rolling turnover features alongside batch expiry windows.",
+          "Achieved 91.5% accuracy and 89.2% recall across 5,000 records, flagging at-risk inventory up to 30 days before expiry.",
       },
     },
     {
@@ -335,19 +335,19 @@ export const portfolioData: PortfolioData = {
       tag: "250+ Solved",
     },
     {
-      title: "HackWise — IEEE at IIM Indore",
+      title: "HackWise — IEEE at IIM Indore (IRIS 2026)",
       detail: "National Finalists competing across collegiate engineering teams",
       tag: "National Finalist",
     },
     {
       title: "LLM Prompt Battle — Technovate '26",
-      detail: "Awarded Third Prize for structured prompt and agent design",
-      tag: "3rd Prize",
+      detail: "Debugged systems using AI, analyzed LLM outputs and prompts",
+      tag: "Third Prize",
     },
     {
-      title: "Deep Learning RL Agents",
+      title: "Deep Reinforcement Learning Agents",
       detail:
-        "Built Deep Q-Learning, A3C, PPO, and SAC agents for PacMan, Lunar Lander, and Kung Fu",
+        "Trained Deep Q-Learning, A3C, PPO, and SAC agents for PacMan, Lunar Lander, and Kung Fu",
       tag: "Reinforcement Learning",
     },
   ],
@@ -360,48 +360,52 @@ export const portfolioData: PortfolioData = {
       title: "Udemy: AI — Agentic AI, Gen AI, Prompt Engineering & RL",
       url: "https://www.udemy.com/certificate/UC-80881dbd-473f-4995-b054-2329d395cee5/",
     },
+    {
+      title: "Udemy: Master C++ Programming From Beginner To Advance",
+      url: "https://www.udemy.com/certificate/UC-ca3b0f5c-e40b-48fe-91e6-3646f4e793f5/",
+    },
   ],
   about: {
     heading: "Technical Stack",
     paragraphs: [
-      "Currently pursuing a B.E. in Computer Engineering at PCCOER, splitting time between backend systems, agentic AI workflows using Hybrid RAG and function calling, and competitive programming.",
+      "Computer Engineering student at PCCOER focused on full-stack web applications and agentic AI—building FastAPI/Django backends, React interfaces, and evaluated multi-agent workflows.",
     ],
     tools: [
       {
         category: "Languages",
-        items: ["C++", "Python", "Java", "JavaScript", "TypeScript"],
+        items: ["Python", "C++", "Java", "JavaScript", "TypeScript", "SQL"],
       },
       {
         category: "AI & ML",
         items: [
-          "Agentic AI",
-          "ReAct Agents",
+          "LangGraph",
+          "LangChain",
           "Hybrid RAG",
+          "DeepEval",
           "XGBoost",
-          "TensorFlow",
           "Deep RL",
         ],
       },
       {
-        category: "Web & Frameworks",
+        category: "Backend & Web",
         items: [
+          "FastAPI",
+          "Django",
           "React",
           "React Native",
           "Node.js",
-          "Django",
-          "FastAPI",
-          "REST APIs",
+          "Celery",
         ],
       },
       {
-        category: "Databases & Tools",
+        category: "Databases & Cloud",
         items: [
           "PostgreSQL",
           "pgvector",
+          "Redis",
           "MongoDB",
-          "Firestore",
-          "Git",
-          "Postman",
+          "Firebase",
+          "GCP",
         ],
       },
     ],

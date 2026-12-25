@@ -14,49 +14,49 @@ function RepoMindPreview() {
       <div className="flex items-center justify-between border-b border-[#222328] pb-2">
         <div className="flex items-center gap-2 text-[#ededef]">
           <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
-          <span>repomind / ast-graph</span>
+          <span>repomind / 3-agent pr review</span>
         </div>
         <span className="rounded bg-[var(--accent-soft)] px-1.5 py-0.5 text-[9px] text-[var(--accent)]">
-          pgvector · 0.94
+          DeepEval · 64/64
         </span>
       </div>
 
       <div className="my-auto grid grid-cols-[1.05fr_1fr] gap-2.5 py-2">
         <div className="space-y-1.5 rounded-lg border border-[#23242a] bg-[#15161a] p-2.5">
           <p className="text-[9px] uppercase tracking-wider text-[var(--text-faint)]">
-            Symbol Dependencies
+            LangGraph Pipeline
           </p>
           <div className="flex items-center gap-1.5 text-[var(--accent)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-            <span>verifyToken()</span>
+            <span>AST + pgvector RAG</span>
           </div>
           <div className="ml-3 border-l border-[#2a2b32] pl-2 text-[#b4b4bd]">
-            <div>↳ authMiddleware.ts:42</div>
-            <div>↳ sessionRouter.ts:19</div>
+            <div>↳ 1.00 Tool Accuracy</div>
+            <div>↳ ~50 ms cache hit</div>
           </div>
           <div className="mt-1 inline-block rounded border border-[var(--accent-warm-border)] bg-[var(--accent-warm-soft)] px-1.5 py-0.5 text-[9px] text-[var(--accent-warm)]">
-            Blast radius: 3 files
+            4/4 attacks blocked
           </div>
         </div>
 
         <div className="space-y-1.5 rounded-lg border border-[#23242a] bg-[#15161a] p-2.5">
           <p className="text-[9px] uppercase tracking-wider text-[var(--text-faint)]">
-            ReAct Trace
+            PR Audit Output
           </p>
           <div className="rounded bg-[#1b1c22] px-2 py-1 text-[#d4d4dc]">
             &gt; trace_calls(&quot;verifyToken&quot;)
           </div>
           <div className="text-[9px] leading-relaxed text-[var(--text-muted)]">
-            Cited: <span className="text-[var(--accent)]">jwt.ts#L14-L38</span>
+            Ref: <span className="text-[var(--accent)]">jwt.ts#L14-L38</span>
             <br />
-            Grounded · 0 hallucinations
+            7.26 s median audit
           </div>
         </div>
       </div>
 
       <div className="flex items-center justify-between border-t border-[#222328] pt-2 text-[9px] text-[var(--text-faint)]">
-        <span>Tree-sitter AST + Gemini ReAct</span>
-        <span className="text-[var(--accent-warm)]">3 citations</span>
+        <span>LangGraph · Celery · Redis</span>
+        <span className="text-[var(--accent-warm)]">100% citations</span>
       </div>
     </div>
   );
@@ -68,7 +68,7 @@ function MediStockPreview() {
       <div className="flex items-center justify-between border-b border-[#222328] pb-2">
         <span className="text-[#ededef]">medi-stock / dead-stock-model</span>
         <span className="rounded bg-[var(--accent-warm-soft)] px-1.5 py-0.5 text-[9px] text-[var(--accent-warm)]">
-          XGBoost Risk Flag
+          91.5% Acc · 89.2% Rec
         </span>
       </div>
 
@@ -91,14 +91,14 @@ function MediStockPreview() {
             <circle cx="118" cy="38" r="3" fill="var(--accent-warm)" />
           </svg>
           <p className="mt-1 text-[9px] text-[var(--accent-warm)]">
-            Score 0.87 · Slow moving
+            5,000 records · 30d alert
           </p>
         </div>
 
         <div className="space-y-1.5 rounded-lg border border-[#23242a] bg-[#15161a] p-2.5">
           <div className="flex items-center justify-between text-[9px]">
             <span className="text-[#d4d4dc]">AMOX-500</span>
-            <span className="text-[var(--accent-warm)]">94d idle</span>
+            <span className="text-[var(--accent-warm)]">Expiring &lt;30d</span>
           </div>
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#23242a]">
             <div className="h-full w-[85%] rounded-full bg-[var(--accent-warm)]" />
@@ -115,7 +115,7 @@ function MediStockPreview() {
 
       <div className="flex items-center justify-between border-t border-[#222328] pt-2 text-[9px] text-[var(--text-faint)]">
         <span>FastAPI · XGBoost · React</span>
-        <span className="text-[var(--accent)]">Batch alerts active</span>
+        <span className="text-[var(--accent)]">Dead-stock alerts</span>
       </div>
     </div>
   );
